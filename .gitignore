@@ -1,0 +1,22 @@
+﻿# Access control: user accounts, sessions, audit log and uploaded evidence
+database/access_control.db
+database/access_control.db-*
+database/evidence/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated caches
+venv/
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+node_modules/
+**/node_modules/
+
+# Root-level ZIP snapshots of project folders
+/*.zip

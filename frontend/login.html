@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Sign in · MALE UAV Engine Digital Twin
+    </title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/access.css">
+
+</head>
+
+<body class="login-body">
+
+    <main class="login-shell">
+
+        <div class="login-brand">
+            <div class="brand-title">MALE UAV</div>
+            <div class="brand-subtitle">ENGINE DIGITAL TWIN</div>
+        </div>
+
+
+        <!-- Sign in -->
+
+        <form id="loginForm" class="login-card" autocomplete="on" novalidate>
+
+            <h1>Sign in</h1>
+
+            <p id="loginNotice" class="login-notice" hidden></p>
+
+            <label class="login-field">
+                <span>Username</span>
+                <input
+                    id="loginUsername"
+                    name="username"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required
+                >
+            </label>
+
+            <label class="login-field">
+                <span>Password</span>
+                <input
+                    id="loginPassword"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </label>
+
+            <p id="loginError" class="login-error" role="alert" hidden></p>
+
+            <button type="submit" class="primary-button login-submit" id="loginSubmit">
+                Sign in
+            </button>
+
+            <p class="login-help">
+                Accounts are created by an administrator. Repeated failed
+                attempts lock the account temporarily.
+            </p>
+
+        </form>
+
+
+        <!-- Required password change (first sign-in / after reset) -->
+
+        <form id="changeForm" class="login-card" autocomplete="off" hidden novalidate>
+
+            <h1>Set a new password</h1>
+
+            <p class="login-notice">
+                Your password was issued by an administrator. Choose your own
+                password to continue.
+            </p>
+
+            <label class="login-field">
+                <span>Current (temporary) password</span>
+                <input id="changeCurrent" type="password" autocomplete="current-password" required>
+            </label>
+
+            <label class="login-field">
+                <span>New password</span>
+                <input id="changeNew" type="password" autocomplete="new-password" required>
+            </label>
+
+            <label class="login-field">
+                <span>Repeat new password</span>
+                <input id="changeRepeat" type="password" autocomplete="new-password" required>
+            </label>
+
+            <p class="login-help">
+                At least 12 characters, using three of: lower-case, upper-case,
+                digits, symbols. It must not contain your username.
+            </p>
+
+            <p id="changeError" class="login-error" role="alert" hidden></p>
+
+            <button type="submit" class="primary-button login-submit" id="changeSubmit">
+                Save password and continue
+            </button>
+
+            <button type="button" class="secondary-button login-submit" id="changeCancel">
+                Sign out
+            </button>
+
+        </form>
+
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+
+</html>

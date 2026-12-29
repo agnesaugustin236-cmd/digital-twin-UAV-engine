@@ -1,0 +1,412 @@
+/* =========================================================
+   MALE UAV ENGINE DIGITAL TWIN
+   SIGN-IN, ACCOUNT MENU AND ROLE PAGES
+   Uses the theme variables from style.css.
+========================================================= */
+
+/* Hide the dashboard until the session is confirmed (auth.js). */
+html.auth-pending #app {
+    visibility: hidden;
+}
+
+.nav-item[hidden],
+.account-menu[hidden],
+.login-card[hidden],
+.login-error[hidden],
+.login-notice[hidden] {
+    display: none !important;
+}
+
+.nav-section-label {
+    margin: 14px 12px 6px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+
+/* ---------------------------------------------------------
+   SIGN-IN PAGE
+--------------------------------------------------------- */
+
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+}
+
+.login-shell {
+    width: min(420px, calc(100vw - 32px));
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-brand {
+    text-align: center;
+}
+
+.login-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-pop);
+}
+
+.login-card h1 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.login-field input {
+    padding: 10px 12px;
+    background: var(--bg-input);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.login-field input:focus {
+    outline: 2px solid var(--accent-blue);
+    outline-offset: 1px;
+}
+
+.login-submit {
+    width: 100%;
+    justify-content: center;
+    padding: 11px;
+}
+
+.login-error {
+    margin: 0;
+    padding: 10px 12px;
+    color: var(--accent-red);
+    background: var(--accent-red-soft);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.login-notice {
+    margin: 0;
+    padding: 10px 12px;
+    color: var(--text-secondary);
+    background: var(--accent-blue-soft);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+}
+
+.login-help {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.auth-unavailable {
+    max-width: 520px;
+    margin: 15vh auto;
+    padding: 28px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+}
+
+
+/* ---------------------------------------------------------
+   HEADER: ACCOUNT MENU, ENGINE SELECTOR
+--------------------------------------------------------- */
+
+.account-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 50;
+    min-width: 240px;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-pop);
+}
+
+.account-menu-head {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-color-soft);
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.account-menu-head strong {
+    color: var(--text-primary);
+}
+
+.account-role,
+.acc-role-chip {
+    align-self: flex-start;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-blue-soft);
+    color: var(--accent-blue);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.account-menu button {
+    padding: 9px 12px;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    cursor: pointer;
+    font: inherit;
+    font-size: 13px;
+}
+
+.account-menu button:hover {
+    background: var(--bg-hover);
+}
+
+.scope-engine select {
+    padding: 4px 8px;
+    min-width: 140px;
+}
+
+
+/* ---------------------------------------------------------
+   ROLE PAGES
+--------------------------------------------------------- */
+
+.acc-role-card {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+
+.acc-role-card h3 {
+    margin: 8px 0 6px;
+}
+
+.acc-role-card p {
+    margin: 0;
+    max-width: 640px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.acc-quick-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+    max-width: 520px;
+}
+
+.acc-scope {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    margin: 8px 0;
+}
+
+.acc-scope div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.acc-scope span {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.acc-form {
+    margin-bottom: 14px;
+}
+
+.acc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.acc-wide {
+    grid-column: 1 / -1;
+}
+
+.acc-textarea {
+    min-height: 70px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+.acc-form-status {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.acc-form-status.ok {
+    color: var(--accent-green);
+}
+
+.acc-form-status.bad {
+    color: var(--accent-red);
+}
+
+.acc-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.acc-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.acc-inline input {
+    width: 90px;
+}
+
+.mod-action-button.acc-approve {
+    border-color: var(--accent-green);
+    color: var(--accent-green);
+}
+
+.mod-action-button.acc-reject {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+.acc-task-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.acc-task-head h3 {
+    margin: 4px 0 6px;
+}
+
+.acc-submission {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    background: var(--bg-card-alt);
+    border: 1px solid var(--border-color-soft);
+    border-radius: var(--radius-sm);
+}
+
+.acc-submission-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.acc-pre {
+    white-space: pre-wrap;
+}
+
+.acc-hash,
+.acc-json {
+    display: inline-block;
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+    font-size: 11px;
+}
+
+.acc-json:hover {
+    white-space: normal;
+    word-break: break-all;
+}
+
+.acc-secret {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: var(--accent-yellow-soft);
+    border: 1px solid var(--accent-yellow);
+    border-radius: var(--radius-md);
+}
+
+.acc-secret code {
+    padding: 4px 8px;
+    background: var(--bg-input);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    user-select: all;
+}
+
+.acc-secret span {
+    flex-basis: 100%;
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.acc-verify {
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border-radius: var(--radius-sm);
+}
+
+.acc-verify.ok {
+    background: var(--accent-green-soft);
+    color: var(--accent-green);
+}
+
+.acc-verify.bad {
+    background: var(--accent-red-soft);
+    color: var(--accent-red);
+}
+
+.acc-matrix th {
+    white-space: nowrap;
+    font-size: 11px;
+}
+
+.acc-matrix td.hit,
+.acc-matrix td.miss {
+    text-align: center;
+}

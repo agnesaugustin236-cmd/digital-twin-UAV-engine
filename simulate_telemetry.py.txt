@@ -1,0 +1,166 @@
+"""
+MALE UAV Engine Digital Twin
+Standalone telemetry simulator
+
+Sends one realistic telemetry sample to your FastAPI backend every
+5 seconds, using the exact field names your backend's
+TelemetryRequest model expects (engine.py).
+
+This does NOT modify your backend in any way — it's just a client,
+the same as your dashboard, sending normal POST requests.
+
+USAGE
+-----
+1. Make sure your FastAPI backend is already running on
+   http://127.0.0.1:8000
+
+2. In a separate terminal, run:
+
+       pip install requests
+       python simulate_telemetry.py
+
+3. Leave it running. Open your dashboard (or refresh it) and the
+   gauges / KPI cards should start showing live, changing values
+   within a few seconds.
+
+4. Press Ctrl+C to stop sending data.
+
+WHAT IT SENDS
+-------------
+Each cycle POSTs to /api/engine/telemetry/process, which — per your
+engine.py — stores the telemetry AND runs it through the full
+Digital Twin pipeline (health, RUL, degradation, fault prediction,
+anomaly detection) in one call. That means both the gauges and the
+KPI cards (Overall Health, RUL Estimate, Degradation Level,
+Anomalies Detected, Predicted Fault) get populated together.
+
+If you'd rather only store raw telemetry (no analysis), change
+ENDPOINT below to "/telemetry" instead.
+"""
+
+import time
+import random
+import requests
+from datetime import datetime, timezone
+
+BASE_URL = "http://127.0.0.1:8000/api/engine"
+ENDPOINT = "/telemetry/process"    # full pipeline (recommended)
+# ENDPOINT = "/telemetry"          # raw telemetry only, no analysis
+
+INTERVAL_SECONDS = 5
+
+ENGINE_ID = "ENG-AP-001"
+MISSION_ID = "MISSION-001"
+
+
+def generate_sample(step: int) -> dict:
+    """
+    Produce one realistic telemetry reading.
+    Values drift slowly and occasionally nudge toward
+    a mild fault condition so the dashboard has something
+    interesting to show (alerts, degrading trend, etc).
+    """
+
+    # Slow drift + small random jitter, matches typical
+    # aero-piston engine cruise behaviour.
+    drift = min(step * 0.15, 25)
+
+    rpm = 4300 + random.uniform(-80, 80) - drift * 4
+    cht = 145 + random.uniform(-4, 4) + drift * 0.3
+    egt = 650 + random.uniform(-15, 15) + drift * 1.2
+    oil_pressure = 50 - random.uniform(-1, 1) - drift * 0.15
+    oil_temperature = 90 + random.uniform(-3, 3) + drift * 0.2
+    fuel_flow = 18 + random.uniform(-0.8, 0.8)
+    vibration = 0.45 + random.uniform(-0.1, 0.1) + drift * 0.02
+    battery_voltage = 24 + random.uniform(-0.3, 0.3)
+    alternator_voltage = 28 + random.uniform(-0.3, 0.3)
+    alternator_current = 12 + random.uniform(-1, 1)
+    injection_timing = 20 + random.uniform(-0.5, 0.5)
+    ambient_temperature = 25 + random.uniform(-2, 2)
+    altitude = 2000 + random.uniform(-50, 50)
+    throttle_position = 60 + random.uniform(-5, 5)
+
+    return {
+        "engine_id": ENGINE_ID,
+        "mission_id": MISSION_ID,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "rpm": round(rpm, 2),
+        "cht": round(cht, 2),
+        "egt": round(egt, 2),
+        "oil_pressure": round(oil_pressure, 2),
+        "oil_temperature": round(oil_temperature, 2),
+        "fuel_flow": round(fuel_flow, 2),
+        "vibration": round(vibration, 3),
+        "battery_voltage": round(battery_voltage, 2),
+        "alternator_voltage": round(alternator_voltage, 2),
+        "alternator_current": round(alternator_current, 2),
+        "injection_timing": round(injection_timing, 2),
+        "ambient_temperature": round(ambient_temperature, 2),
+        "altitude": round(altitude, 1),
+        "throttle_position": round(throttle_position, 1),
+        "operating_condition": "normal",
+        "fault_label": None,
+    }
+
+
+def main():
+
+    url = f"{BASE_URL}{ENDPOINT}"
+
+    print(f"MALE UAV telemetry simulator")
+    print(f"Sending to: {url}")
+    print(f"Every {INTERVAL_SECONDS} seconds. Press Ctrl+C to stop.\n")
+
+    step = 0
+
+    while True:
+
+        payload = generate_sample(step)
+
+        try:
+
+            response = requests.post(url, json=payload, timeout=5)
+
+            if response.ok:
+
+                print(
+                    f"[{payload['timestamp']}] OK  "
+                    f"RPM={payload['rpm']}  "
+                    f"EGT={payload['egt']}  "
+                    f"Vibration={payload['vibration']}"
+                )
+
+            else:
+
+                print(
+                    f"[{payload['timestamp']}] "
+                    f"Backend returned {response.status_code}: "
+                    f"{response.text}"
+                )
+
+        except requests.exceptions.ConnectionError:
+
+            print(
+                "Could not reach the backend at "
+                f"{BASE_URL} — is FastAPI running?"
+            )
+
+        except Exception as exc:  # noqa: BLE001
+
+            print(f"Unexpected error: {exc}")
+
+        step += 1
+
+        time.sleep(INTERVAL_SECONDS)
+
+
+if __name__ == "__main__":
+
+    try:
+
+        main()
+
+    except KeyboardInterrupt:
+
+        print("\nStopped.")
+    

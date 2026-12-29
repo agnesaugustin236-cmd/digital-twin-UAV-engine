@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        MALE UAV Engine Digital Twin
+    </title>
+
+    <!-- =====================================================
+         MAIN CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/dashboard.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/components.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/responsive.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/engine3d.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/modules.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/access.css"
+    >
+
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         APPLICATION ROOT
+    ====================================================== -->
+
+    <div id="app">
+
+        <div class="sidebar-overlay"></div>
+
+        <!-- =================================================
+             SIDEBAR
+        ================================================== -->
+
+        <aside
+            id="sidebar"
+            class="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <div class="brand-title">
+                    MALE UAV
+                </div>
+
+                <div class="brand-subtitle">
+                    ENGINE DIGITAL TWIN
+                </div>
+
+            </div>
+
+
+            <nav
+                id="mainNavigation"
+                class="main-navigation"
+            >
+
+                <button
+                    type="button"
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+                    <span class="nav-icon">⌂</span>
+                    <span>Dashboard</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="telemetry"
+                >
+                    <span class="nav-icon">〽</span>
+                    <span>Live Telemetry</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="health"
+                >
+                    <span class="nav-icon">♡</span>
+                    <span>Engine Health</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="anomaly"
+                >
+                    <span class="nav-icon">△</span>
+                    <span>Anomaly Detection</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="fault"
+                >
+                    <span class="nav-icon">⚙</span>
+                    <span>Fault Prediction</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="rul"
+                >
+                    <span class="nav-icon">⌁</span>
+                    <span>RUL Estimation</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="degradation"
+                >
+                    <span class="nav-icon">↗</span>
+                    <span>Degradation Tracking</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="cyber"
+                >
+                    <span class="nav-icon">♢</span>
+                    <span>Cyber Security</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="maintenance"
+                >
+                    <span class="nav-icon">♧</span>
+                    <span>Maintenance Advisory</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="alerts"
+                >
+                    <span class="nav-icon">♧</span>
+                    <span>Alerts</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="reports"
+                >
+                    <span class="nav-icon">▤</span>
+                    <span>Reports</span>
+                </button>
+
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="settings"
+                >
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </button>
+
+            </nav>
+
+
+            <!-- =================================================
+                 UAV INFORMATION
+            ================================================== -->
+
+            <div class="uav-overview">
+
+                <h3>
+                    UAV Overview
+                </h3>
+
+                <div
+                    class="engine-mini-container"
+                    id="engine-mini"
+                    style="height: 190px;"
+                ></div>
+
+
+                <div class="uav-info">
+
+                    <div>
+                        <span>Type:</span>
+                        <strong>MALE UAV</strong>
+                    </div>
+
+                    <div>
+                        <span>Engine:</span>
+                        <strong>Aero-Piston</strong>
+                    </div>
+
+                    <div>
+                        <span>Power:</span>
+                        <strong>120 HP</strong>
+                    </div>
+
+                    <div>
+                        <span>Status:</span>
+                        <strong
+                            class="status-operational"
+                        >
+                            Operational
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================================
+             MAIN AREA
+        ====================================================== -->
+
+        <main
+            id="mainContent"
+            class="main-content"
+        >
+
+            <!-- =================================================
+                 TOP HEADER
+            ================================================== -->
+
+            <header
+                id="topHeader"
+                class="top-header"
+            >
+
+                <button
+                    type="button"
+                    id="sidebarToggle"
+                    class="sidebar-toggle"
+                    aria-label="Toggle navigation"
+                >
+                    ☰
+                </button>
+
+
+                <div class="system-information">
+
+                    <div class="system-status">
+
+                        <span>
+                            System Status
+                        </span>
+
+                        <strong
+                            id="systemStatus"
+                            class="healthy"
+                        >
+                            ● Healthy
+                        </strong>
+
+                    </div>
+
+
+                    <div class="header-info">
+
+                        <span>
+                            UAV ID
+                        </span>
+
+                        <strong
+                            id="headerUavId"
+                        >
+                            UAV-001
+                        </strong>
+
+                    </div>
+
+
+                    <div class="header-info">
+
+                        <span>
+                            Engine ID
+                        </span>
+
+                        <strong
+                            id="headerEngineId"
+                        >
+                            ENG-AP-001
+                        </strong>
+
+                    </div>
+
+
+                    <div class="header-info">
+
+                        <span>
+                            Last Updated
+                        </span>
+
+                        <strong
+                            id="headerLastUpdated"
+                        >
+                            --
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="header-actions">
+
+                    <button
+                        type="button"
+                        class="header-action"
+                        id="notificationButton"
+                        aria-label="Notifications"
+                    >
+                        ♧
+                        <span
+                            class="notification-badge"
+                        >
+                            3
+                        </span>
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="header-action"
+                        id="settingsButton"
+                        aria-label="Settings"
+                    >
+                        ⚙
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="profileButton"
+                    >
+                        DT
+                    </button>
+
+                </div>
+
+            </header>
+
+
+            <!-- =================================================
+                 CONNECTION STATUS BANNER
+                 Hidden unless the backend is unreachable.
+            ================================================== -->
+
+            <div
+                id="connectionBanner"
+                class="connection-banner"
+                role="alert"
+            >
+
+                <span class="connection-banner-icon">⚠</span>
+
+                <span class="connection-banner-text">
+                    <strong id="connectionBannerTitle">Can't reach the backend.</strong>
+                    <span id="connectionBannerDetail">
+                        Live telemetry can't load. If you opened this file
+                        directly (file://), start a local server instead —
+                        e.g. <code>python -m http.server 5500</code> — and
+                        open it at
+                        <code>http://127.0.0.1:5500/dashboard.html</code>,
+                        which matches your backend's allowed CORS origins.
+                    </span>
+                </span>
+
+                <button
+                    type="button"
+                    id="connectionBannerRetry"
+                    class="connection-banner-retry"
+                >
+                    Retry
+                </button>
+
+            </div>
+
+
+            <!-- =================================================
+                 PAGE CONTAINER
+                 JavaScript modules render here
+            ================================================== -->
+
+            <section
+                id="pageContainer"
+                class="page-container"
+            >
+
+                <!-- Dashboard JavaScript will render here -->
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+         IMPORTANT:
+         Keep this exact order.
+    ====================================================== -->
+
+    <!-- Session gate: must load first (see js/auth.js). -->
+    <script
+        src="js/auth.js"
+    ></script>
+
+    <script
+        src="js/api.js"
+    ></script>
+
+    <script
+        src="js/charts.js"
+    ></script>
+
+    <script
+        src="js/module-core.js"
+    ></script>
+
+    <script
+        src="js/navigation.js"
+    ></script>
+
+    <script
+        src="js/telemetry.js"
+    ></script>
+
+    <script
+        src="js/health.js"
+    ></script>
+
+    <script
+        src="js/anomaly.js"
+    ></script>
+
+    <script
+        src="js/fault.js"
+    ></script>
+
+    <script
+        src="js/degradation.js"
+    ></script>
+
+    <script
+        src="js/rul.js"
+    ></script>
+
+    <script
+        src="js/maintenance.js"
+    ></script>
+
+    <script
+        src="js/live-telemetry.js"
+    ></script>
+
+    <script
+        src="js/cyber.js"
+    ></script>
+
+    <script
+        src="js/alerts.js"
+    ></script>
+
+    <script
+        src="js/reports.js"
+    ></script>
+
+    <script
+        src="js/settings.js"
+    ></script>
+
+    <script
+        src="js/access-work.js"
+    ></script>
+
+    <script
+        src="js/access-admin.js"
+    ></script>
+
+    <script
+        src="js/simulation.js"
+    ></script>
+
+    <script
+        src="js/dashboard.js"
+    ></script>
+
+    <script
+        src="js/app.js"
+    ></script>
+
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    ></script>
+
+    <script
+        src="js/engine-parts.js"
+    ></script>
+
+    <script
+        src="js/engine3d.js"
+    ></script>
+
+    <script>
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                var mount =
+                    document.getElementById(
+                        "engine-mini"
+                    );
+
+                if (
+                    mount &&
+                    window.UAVEngine3D
+                ) {
+
+                    var engineMiniView =
+                        new UAVEngine3D({
+                            container: mount,
+                            mode: "mini"
+                        });
+
+                    UAVEngine3D.bindExpand(
+                        engineMiniView
+                    );
+
+                    window.MALE_UAV_ENGINE3D =
+                        engineMiniView;
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

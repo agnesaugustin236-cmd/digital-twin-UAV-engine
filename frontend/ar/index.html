@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MALE UAV | AR Digital Twin</title>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<link rel="stylesheet" href="./ar.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>MALE UAV | DIGITAL TWIN</h1>
+    <p>AR HAND-GESTURE INTERFACE</p>
+  </div>
+  <div>
+    <span class="status-dot"></span>
+    <span id="ar-status">Loading interface...</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="workspace">
+
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Live hand tracking</h2>
+        <span class="tag" id="camera-status">CAMERA OFF</span>
+      </div>
+
+      <div id="camera-view" class="camera-view">
+        <div class="camera-placeholder" id="camera-placeholder">
+          Camera preview will appear here
+        </div>
+      </div>
+
+      <div class="button-row">
+        <button id="start-camera" class="button primary">Start camera</button>
+        <button id="stop-camera" class="button danger" disabled>Stop camera</button>
+      </div>
+
+      <div class="readout-grid three">
+        <div class="readout">
+          <span>Gesture</span>
+          <strong id="gesture-value">NONE</strong>
+        </div>
+        <div class="readout">
+          <span>Hand X</span>
+          <strong id="hand-x">--</strong>
+        </div>
+        <div class="readout">
+          <span>Hand Y</span>
+          <strong id="hand-y">--</strong>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading">
+        <h2>Rotax 914 3D engine</h2>
+        <span class="tag" id="engine-status">LOADING MODEL</span>
+      </div>
+
+      <div id="engine-view" class="engine-view"></div>
+
+      <p class="hint">
+        Move your hand to rotate the 3D model.
+        A fist pauses gesture rotation.
+      </p>
+    </article>
+
+  </section>
+
+  <section class="panel telemetry-panel">
+    <div class="panel-heading">
+      <h2>Engine telemetry</h2>
+      <span class="tag muted" id="telemetry-status">
+        AWAITING BACKEND DATA
+      </span>
+    </div>
+
+    <div class="readout-grid four">
+      <div class="readout">
+        <span>RPM</span>
+        <strong id="rpm-value">--</strong>
+      </div>
+      <div class="readout">
+        <span>EGT</span>
+        <strong id="egt-value">--</strong>
+      </div>
+      <div class="readout">
+        <span>Oil pressure</span>
+        <strong id="oil-value">--</strong>
+      </div>
+      <div class="readout">
+        <span>Vibration</span>
+        <strong id="vibration-value">--</strong>
+      </div>
+    </div>
+
+    <p class="hint">
+      Values appear only when supplied by backend telemetry.
+      This standalone interface does not invent engine readings.
+    </p>
+  </section>
+
+  <section class="panel alerts-panel">
+    <div class="panel-heading">
+      <h2>Engine alerts</h2>
+      <span class="tag muted" id="alert-status">NO DATA</span>
+    </div>
+
+    <div id="alert-message" class="alert-message neutral">
+      Waiting for backend telemetry and fault-analysis results.
+    </div>
+  </section>
+
+  <!-- FAULT EVENT HISTORY -->
+  <section class="panel fault-history-panel">
+    <div class="panel-heading">
+      <h2>Fault Event History</h2>
+      <span class="tag muted" id="fault-history-count">
+        0 EVENTS
+      </span>
+    </div>
+
+    <p class="hint">
+      Recorded fault events and their occurrence timestamps from backend telemetry.
+    </p>
+
+    <div id="fault-history-list" class="fault-history-list">
+      <div class="alert-message neutral">
+        No fault events have been recorded yet.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  MALE UAV Digital Twin · Standalone AR interface
+</footer>
+
+<script type="module" src="./engine3d.js"></script>
+<script type="module" src="./hand-tracking.js"></script>
+<script src="./ar.js"></script>
+<script src="./telemetry.js"></script>
+<script src="./components.js"></script>
+
+</body>
+</html>
